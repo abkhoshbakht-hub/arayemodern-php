@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://arayemodern.ir/en</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/vessels</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/vessels"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/vessels"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/vessels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/vessels"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/vessels</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/vessels"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/vessels"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/vessels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/vessels"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/vessels</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/vessels"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/vessels"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/vessels"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/vessels"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/about</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/about"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/about"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/about</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/about"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/about"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/about</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/about"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/about"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/services</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/services"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/services"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/services</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/services"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/services"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/services</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/services"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/services"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/services"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/industries</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/industries"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/industries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/industries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/industries"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/industries</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/industries"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/industries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/industries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/industries"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/industries</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/industries"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/industries"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/industries"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/industries"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/projects</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/projects"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/projects</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/projects"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/projects</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/projects"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/projects"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/machinery</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/machinery"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/machinery"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/machinery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/machinery"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/machinery</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/machinery"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/machinery"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/machinery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/machinery"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/machinery</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/machinery"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/machinery"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/machinery"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/machinery"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/quality</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/quality"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/quality"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/quality"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/quality"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/quality</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/quality"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/quality"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/quality"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/quality"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/quality</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/quality"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/quality"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/quality"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/quality"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/contact</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/contact"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/contact</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/contact"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/contact</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/contact"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/en/quote</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/quote"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/quote"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/quote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/quote"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/fa/quote</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/quote"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/quote"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/quote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/quote"/>
+  </url>
+  <url>
+    <loc>https://arayemodern.ir/ar/quote</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arayemodern.ir/en/quote"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://arayemodern.ir/fa/quote"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arayemodern.ir/ar/quote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arayemodern.ir/en/quote"/>
+  </url>
+</urlset>

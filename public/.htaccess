@@ -1,0 +1,17 @@
+RewriteEngine On
+RewriteBase /
+
+RewriteRule ^index\.php$ - [L]
+
+# Serve real files/dirs; otherwise PHP front controller.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ index.php [QSA,L]
+
+<FilesMatch "(?i)\.(env|log|sql|bak|ini|lock)$">
+    Require all denied
+</FilesMatch>
+
+# Optional HTTPS redirect. If SSL terminates upstream, keep as-is or remove.
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

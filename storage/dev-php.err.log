@@ -1,0 +1,18 @@
+[Fri Dec  4 15:23:27 2026] PHP Warning:  Module "zip" is already loaded in Unknown on line 0
+[Fri Dec  4 15:23:27 2026] PHP 8.2.34 Development Server (http://127.0.0.1:8080) started
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60916 Accepted
+[Fri Dec  4 15:23:30 2026] PHP Warning:  Unknown: Failed to open stream: No such file or directory in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] PHP Fatal error:  Failed opening required 'F:\دسکتاپ' (include_path='.;C:\php\pear') in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60916 Closing
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60917 Accepted
+[Fri Dec  4 15:23:30 2026] PHP Warning:  Unknown: Failed to open stream: No such file or directory in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] PHP Fatal error:  Failed opening required 'F:\دسکتاپ' (include_path='.;C:\php\pear') in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60917 Closing
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60918 Accepted
+[Fri Dec  4 15:23:30 2026] PHP Warning:  Unknown: Failed to open stream: No such file or directory in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] PHP Fatal error:  Failed opening required 'F:\دسکتاپ' (include_path='.;C:\php\pear') in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60918 Closing
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60919 Accepted
+[Fri Dec  4 15:23:30 2026] PHP Warning:  Unknown: Failed to open stream: No such file or directory in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] PHP Fatal error:  Failed opening required 'F:\دسکتاپ' (include_path='.;C:\php\pear') in Unknown on line 0
+[Fri Dec  4 15:23:30 2026] 127.0.0.1:60919 Closing
