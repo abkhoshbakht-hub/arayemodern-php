@@ -20,6 +20,13 @@ final class AdminController {
         $uri = rtrim($uri, '/') ?: '/admin';
         // Only real routes below. Everything else admin-related → require auth then 404, never public static.
         Security::startSession();
+        // Admin responses: no caching, no framing, no sniffing. CSP is intentionally not set here (no user HTML is echoed raw).
+        header('X-Content-Type-Options: nosniff');
+        header('X-Frame-Options: SAMEORIGIN');
+        header('Referrer-Policy: strict-origin-when-cross-origin');
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
+        header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 
         // --- GET /admin/login --- (already-authenticated users go to dashboard)
         if ($uri === '/admin/login' && $method === 'GET') {
@@ -59,6 +66,41 @@ final class AdminController {
         // --- pages (three-language CRUD + publish/archive; server auth + CSRF + RBAC + audit) ---
         if ($uri === '/admin/pages' || str_starts_with($uri, '/admin/pages/')) {
             \Araye\Controllers\PageController::handle($uri, $method, $db, $session); return;
+        }
+
+        // --- inquiries (view/manage; internal notes admin-only) ---
+        if ($uri === '/admin/inquiries' || str_starts_with($uri, '/admin/inquiries/')) {
+            \Araye\Controllers\InquiryController::handle($uri, $method, $db, $session); return;
+        }
+
+        // --- users (super admin/user managers; hashed passwords; no default account) ---
+        if ($uri === '/admin/users' || str_starts_with($uri, '/admin/users/')) {
+            \Araye\Controllers\UserController::handle($uri, $method, $db, $session); return;
+        }
+
+        // --- menus (existing menus table; no destructive delete) ---
+        if ($uri === '/admin/menus' || str_starts_with($uri, '/admin/menus/')) {
+            \Araye\Controllers\MenuController::handle($uri, $method, $db, $session); return;
+        }
+
+        // --- settings (existing settings table; JSON validated) ---
+        if ($uri === '/admin/settings' || str_starts_with($uri, '/admin/settings/')) {
+            \Araye\Controllers\SettingsController::handle($uri, $method, $db, $session); return;
+        }
+
+        // --- media (validated upload; files outside public; authenticated preview) ---
+        if ($uri === '/admin/media' || str_starts_with($uri, '/admin/media/')) {
+            \Araye\Controllers\MediaController::handle($uri, $method, $db, $session); return;
+        }
+
+        // --- site pages (browse/edit every static public HTML page; backups + audit) ---
+        if ($uri === '/admin/site' || str_starts_with($uri, '/admin/site/')) {
+            \Araye\Controllers\SitePageController::handle($uri, $method, $db, $session); return;
+        }
+
+        // --- help (static usage guide) ---
+        if ($uri === '/admin/help' || str_starts_with($uri, '/admin/help/')) {
+            \Araye\Controllers\HelpController::handle($uri, $method, $db, $session); return;
         }
 
         // Unknown admin route -> 404 but still authenticated. Never serve admin static public.
@@ -197,16 +239,21 @@ final class AdminController {
         $h = fn(string $s): string => Security::h($s);
         header('Content-Type: text/html; charset=utf-8');
         $csrf = Security::csrfToken();
-        $html = self::layoutStart('داشبورد مدیریت آرایه مدرن', $h);
-        $html .= '<header class="bar"><div><h1>داشبورد مدیریت</h1><p class="muted">اطلاعات از دیتابیس واقعی؛ بدون آمار ساختگی.</p></div>'
-            . '<form method="post" action="/admin/logout" class="inline" onsubmit="var b=this.querySelector(\'button\');if(b)b.disabled=true;">'
-            . '<input type="hidden" name="_csrf" value="' . $h($csrf) . '"><button class="btn" type="submit">خروج</button></form></header>';
+        $html = self::layoutStart('داشبورد مدیریت', $h);
+        $html .= '<header class="bar"><div><h1>داشبورد مدیریت</h1><p class="muted">اطلاعات از دیتابیس واقعی؛ بدون آمار ساختگی.</p></div></header>';
         $html .= '<section class="grid">'
             . self::stat('درخواست‌های استعلام', $stats['inquiries'], $h) . self::stat('استعلام‌های جدید', $stats['inquiries_new'], $h)
             . self::stat('صفحات', $stats['pages'], $h) . self::stat('کل محتوا', $stats['content'], $h)
             . self::stat('پیش‌نویس', $stats['draft'], $h) . self::stat('منتشرشده', $stats['published'], $h)
             . self::stat('بایگانی', $stats['archived'], $h) . self::stat('کاربران', $stats['users'], $h)
             . self::stat('کاربران فعال', $stats['users_active'], $h) . '</section>';
+        $html .= '<section class="card"><h2>دسترسی سریع</h2><div class="row">'
+            . '<a class="btn primary" href="/admin/site">ویرایش صفحات سایت</a>'
+            . '<a class="btn" href="/admin/pages">صفحات CMS</a>'
+            . '<a class="btn" href="/admin/inquiries">استعلام‌ها</a>'
+            . '<a class="btn" href="/admin/users">کاربران</a>'
+            . '<a class="btn" href="/admin/help">راهنمای استفاده</a>'
+            . '</div></section>';
         // recent admin activity
         $html .= '<section class="card"><h2>فعالیت‌های اخیر مدیران</h2><table><thead><tr><th>شناسه</th><th>کاربر</th><th>عملیات</th><th>موجودیت</th><th>زمان</th></tr></thead><tbody>';
         if (!$recentAdmin) $html .= '<tr><td colspan="5" class="muted">فعالیتی ثبت نشده.</td></tr>';
@@ -230,7 +277,7 @@ final class AdminController {
         $h = fn(string $s): string => Security::h($s);
         $csrf = Security::csrfToken();
         $safeUser = $h($username);
-        return self::layoutStart('ورود به پنل مدیریت آرایه مدرن', $h, true)
+        return self::layoutStart('ورود به پنل مدیریت', $h, true)
             . '<main class="login-wrap"><section class="card login-card"><div class="brand">آرایه مدرن</div><h1>ورود مدیر</h1><p class="muted">پنل مدیریت محتوا و استعلام‌ها</p>'
             . ($error !== '' ? '<p class="alert err" role="alert">' . $h($error) . '</p>' : '')
             . '<form method="post" action="/admin/login" autocomplete="off" id="loginForm" onsubmit="var b=this.querySelector(\'button[type=submit]\');if(b){b.disabled=true;b.textContent=\'در حال ورود…\';}">'
@@ -243,15 +290,9 @@ final class AdminController {
     }
 
     private static function layoutStart(string $title, callable $h, bool $login = false): string {
-        $rtl = true;
-        return '<!DOCTYPE html><html lang="fa" dir="' . ($rtl ? 'rtl' : 'ltr') . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . $h($title) . '</title>'
-            . '<style>' . self::css() . '</style></head><body class="' . ($login ? 'login-page' : 'admin-page') . '">';
+        return \Araye\AdminView::head($title, $login);
     }
-    private static function layoutEnd(): string { return '</body></html>'; }
-
-    private static function css(): string {
-        return ':root{--bg:#f5f6f8;--card:#fff;--text:#0f172a;--muted:#64748b;--brand:#0f3b3e;--brand2:#1f8a8c;--border:#e2e8f0;--danger:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Vazirmatn,system-ui,sans-serif;line-height:1.7}.admin-page{padding:24px}.login-page{min-height:100vh;display:grid;place-items:center;padding:16px}.login-wrap{width:100%;max-width:420px}.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 8px 24px rgba(15,23,42,.06)}.login-card{width:100%}.brand{font-weight:800;color:var(--brand2);margin-bottom:8px}h1{font-size:1.5rem;margin:.2rem 0}h2{font-size:1.1rem;margin:.2rem 0 12px}.muted{color:var(--muted)}.small{font-size:.85rem}.alert{padding:10px 12px;border-radius:10px}.alert.err{background:#fef3f2;color:var(--danger);border:1px solid #fecdca}label{display:block;margin:12px 0;font-weight:600}input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;margin-top:4px}.btn{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:700;color:var(--text)}.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}.btn[disabled]{opacity:.6;cursor:not-allowed}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.inline{margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.stat b{display:block;font-size:1.6rem}.stat span{color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted)}@media(max-width:600px){.admin-page{padding:12px}.card{padding:14px}.grid{grid-template-columns:1fr 1fr}}';
-    }
+    private static function layoutEnd(): string { return \Araye\AdminView::foot(); }
 
     private static function dbErrorPage(): string { return '<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>خطای دیتابیس</title><body style="font-family:Tahoma;padding:24px"><h1>اتصال دیتابیس برقرار نشد</h1><p>پنل مدیریت بدون دیتابیس قابل استفاده نیست. آمار ساختگی نمایش داده نمی‌شود.</p></body></html>'; }
 }

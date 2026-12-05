@@ -7,6 +7,22 @@ if ($public === false) { http_response_code(500); return true; }
 $path = rawurldecode((string)(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/'));
 if (str_contains($path, "\0") || !mb_check_encoding($path, 'UTF-8') || preg_match('#(^|/)\.\.(/|$)#', $path)) { http_response_code(404); return true; }
 if ($path === '/' || $path === '') { return false; }
+// Original serve.js/.htaccess parity: old .html form -> clean URL, only when clean target exists.
+if (str_ends_with(strtolower($path), '.html')) {
+    $clean = preg_replace('/\.html$/i', '', $path) ?? $path;
+    $relClean = ltrim($clean, '/');
+    $safeClean = realpath($public . '/' . $relClean);
+    $safeCleanHtml = realpath($public . '/' . $relClean . '.html');
+    $okClean = ($safeClean !== false && str_starts_with($safeClean, $public . DIRECTORY_SEPARATOR) && (is_file($safeClean) || is_dir($safeClean)));
+    $okCleanHtml = ($safeCleanHtml !== false && str_starts_with($safeCleanHtml, $public . DIRECTORY_SEPARATOR) && is_file($safeCleanHtml));
+    if ($okClean || $okCleanHtml) {
+        http_response_code(301);
+        header('Location: ' . $clean);
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache'); header('Expires: 0');
+        return true;
+    }
+}
 // Phase 9D: /fa/about only. DB published -> PublicPageController; not_found/unavailable -> existing safe static fallback.
 if ($path === '/fa/about') {
     require_once __DIR__ . '/app/autoload.php';

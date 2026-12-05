@@ -69,7 +69,14 @@ final class PageController {
                 if (!$canWrite) self::forbid(); self::guardPost();
                 $lang = $tm[1];
                 try {
-                    $repo->saveTranslation($id, $lang, self::readTranslationInput($_POST, $lang));
+                    // preserve existing meta_json (e.g. full_html for imported original pages); never silently wipe it.
+                    $existing = $repo->translation($id, $lang);
+                    $existingMeta = [];
+                    if ($existing && !empty($existing['meta_json'])) {
+                        $decoded = json_decode((string)$existing['meta_json'], true);
+                        if (is_array($decoded)) $existingMeta = $decoded;
+                    }
+                    $repo->saveTranslation($id, $lang, self::readTranslationInput($_POST, $lang, $existingMeta));
                     Auth::audit($db, $userId, 'translation', 'page', (string)$id, ['lang'=>$lang], Security::clientIp());
                     self::redirect('/admin/pages/' . $id . '?lang=' . $lang . '&saved=1', 'ترجمه ذخیره شد.');
                 } catch (\InvalidArgumentException $e) { self::badRequest(self::errMsg($e->getMessage())); }
@@ -129,7 +136,7 @@ final class PageController {
     }
 
     /** @return array<string,mixed> */
-    private static function readTranslationInput(array $in, string $lang): array {
+    private static function readTranslationInput(array $in, string $lang, array $existingMeta = []): array {
         if (!PageRules::isValidLang($lang)) throw new \InvalidArgumentException('invalid_lang');
         return [
             'title' => trim((string)($in['title'] ?? '')),
@@ -141,7 +148,7 @@ final class PageController {
             'canonical' => self::cleanUrl((string)($in['canonical'] ?? '')),
             'og_image' => self::cleanUrl((string)($in['og_image'] ?? '')),
             'noindex' => !empty($in['noindex']),
-            'meta_json' => null,
+            'meta_json' => $existingMeta ?: null,
         ];
     }
 
@@ -239,6 +246,9 @@ final class PageController {
         foreach (PageRules::LANGS as $L) { echo '<a class="tab' . ($L===$curLang?' active':'') . '" href="/admin/pages/' . $id . '?lang=' . $L . '">' . ($L==='fa'?'فارسی':($L==='en'?'English':'العربية')) . '</a>'; }
         echo '</div>';
         $t = $translations[$curLang] ?? PageRepository::emptyTranslation($id, $curLang);
+        $tMeta = [];
+        if (!empty($t['meta_json'])) { $decodedMeta = json_decode((string)$t['meta_json'], true); if (is_array($decodedMeta)) $tMeta = $decodedMeta; }
+        if (!empty($tMeta['full_html'])) echo '<p class="alert ok">این ترجمه از سند کامل HTML اصلی (full_html) استفاده می‌کند؛ خروجی عمومی همان سند است و ویرایش توضیحات در فرم، ظاهر عمومی را عوض نمی‌کند. meta_json هنگام ذخیره حفظ می‌شود.</p>';
         $dir = $curLang === 'en' ? 'ltr' : 'rtl';
         echo '<form method="post" action="/admin/pages/' . $id . '/translations/' . $curLang . '" dir="' . $dir . '" lang="' . $curLang . '" class="translation-form" onsubmit="var b=this.querySelector(\'button[type=submit]\');if(b){b.disabled=true;}">'
             . '<input type="hidden" name="_csrf" value="' . self::h($csrf) . '">'
@@ -265,7 +275,7 @@ final class PageController {
     private static function pageType(array $it): string { $d=json_decode((string)($it['data_json'] ?? '{}'),true) ?: []; return (string)($d['page_type'] ?? 'page'); }
     private static function badge(string $s): string { return '<span class="badge ' . self::h($s) . '">' . self::h($s) . '</span>'; }
     private static function errPage(string $msg): string { return self::head('خطا','rtl','fa') . '<main class="admin-page"><p class="alert err">' . self::h($msg) . '</p><a href="/admin/pages">بازگشت</a></main>' . self::foot(); }
-    private static function head(string $title, string $dir, string $lang): string { return '<!DOCTYPE html><html lang="' . $lang . '" dir="' . $dir . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>' . self::h($title) . '</title>' . self::css() . '</head><body>'; }
-    private static function foot(): string { return '</body></html>'; }
-    private static function css(): string { return '<style>*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#0f172a;font-family:Tahoma,system-ui,sans-serif;line-height:1.7}.admin-page{padding:24px;max-width:1200px;margin:auto}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:14px 0}.bar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h1{margin:.2rem 0}.muted{color:#64748b}.small{font-size:.85rem}.btn{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;color:#0f172a;font-weight:700}.btn.primary{background:#0f3b3e;color:#fff;border-color:#0f3b3e}.btn[disabled]{opacity:.5;cursor:not-allowed}input,select,textarea{width:100%;padding:9px 11px;border:1px solid #e2e8f0;border-radius:10px;font:inherit;margin-top:4px}label{display:block;margin:10px 0;font-weight:600}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end}.table-wrap{overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top}th{color:#64748b}.alert{padding:10px 12px;border-radius:10px}.alert.err{background:#fef3f2;color:#b42318}.alert.ok{background:#ecfdf3;color:#067647}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.inline{margin:0;display:inline}.tabs{display:flex;gap:6px;margin:10px 0}.tab{padding:6px 12px;border:1px solid #e2e8f0;border-radius:999px;text-decoration:none;color:#0f172a}.tab.active{background:#0f3b3e;color:#fff}.inline-check{display:flex;gap:8px;align-items:center}.inline-check input{width:auto}.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #e2e8f0;font-size:.8rem}@media(max-width:700px){.admin-page{padding:12px}.field-grid,.filters{grid-template-columns:1fr}}</style>'; }
+    private static function head(string $title, string $dir, string $lang): string { return \Araye\AdminView::head($title); }
+    private static function foot(): string { return \Araye\AdminView::foot(); }
+
 }

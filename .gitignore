@@ -1,1 +1,7 @@
 .env
+storage/admin-initial-password.txt
+storage/backups/
+storage/ratelimit/
+storage/uploads/
+storage/logs/
+storage/tmp/
