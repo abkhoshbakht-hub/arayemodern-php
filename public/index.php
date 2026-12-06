@@ -91,11 +91,18 @@ function faEnAr(string $key, string $lang): string {
     return $m[$key][$lang] ?? $m[$key]['fa'] ?? $key;
 }
 
+// ---------- DB-managed /fa/about (published record first; static fallback below) ----------
+if ($uri === '/fa/about') {
+    $aboutStatus = \Araye\Controllers\PublicPageController::renderPublished('fa', 'about');
+    if ($aboutStatus === \Araye\Controllers\PublicPageController::PUBLISHED) exit;
+}
+
 // ---------- Public static site (unchanged copied frontend) ----------
 // Serve existing static file if safe and present.
 $safePath = $uri === '/' ? '/index.html' : $uri;
-$candidate = realpath($root . '/public/' . ltrim($safePath, '/'));
-$publicRoot = realpath($root . '/public');
+// Docroot is wherever this front controller lives (public/ locally, public_html/ on cPanel).
+$candidate = realpath(__DIR__ . '/' . ltrim($safePath, '/'));
+$publicRoot = realpath(__DIR__);
 if ($candidate && $publicRoot && str_starts_with($candidate, $publicRoot . DIRECTORY_SEPARATOR) && is_file($candidate)) {
     $ext = strtolower(pathinfo($candidate, PATHINFO_EXTENSION));
     $mimes = ['html'=>'text/html; charset=utf-8','css'=>'text/css; charset=utf-8','js'=>'application/javascript; charset=utf-8','json'=>'application/json; charset=utf-8','png'=>'image/png','jpg'=>'image/jpeg','jpeg'=>'image/jpeg','webp'=>'image/webp','gif'=>'image/gif','svg'=>'image/svg+xml','ico'=>'image/x-icon','woff'=>'font/woff','woff2'=>'font/woff2','txt'=>'text/plain; charset=utf-8','xml'=>'application/xml; charset=utf-8'];
@@ -104,9 +111,9 @@ if ($candidate && $publicRoot && str_starts_with($candidate, $publicRoot . DIREC
     readfile($candidate); exit;
 }
 // extensionless -> .html
-$html = realpath($root . '/public/' . ltrim($safePath, '/') . '.html');
+$html = realpath(__DIR__ . '/' . ltrim($safePath, '/') . '.html');
 if ($html && $publicRoot && str_starts_with($html, $publicRoot . DIRECTORY_SEPARATOR) && is_file($html)) { header('Content-Type: text/html; charset=utf-8'); readfile($html); exit; }
 // /fa|/en|/ar homes
-if (preg_match('#^/(fa|en|ar)$#', $uri)) { $f = realpath($root . '/public/' . substr($uri,1) . '.html'); if ($f && is_file($f)) { header('Content-Type: text/html; charset=utf-8'); readfile($f); exit; } }
+if (preg_match('#^/(fa|en|ar)$#', $uri)) { $f = realpath(__DIR__ . '/' . substr($uri,1) . '.html'); if ($f && is_file($f)) { header('Content-Type: text/html; charset=utf-8'); readfile($f); exit; } }
 
 http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo '404 Not Found';

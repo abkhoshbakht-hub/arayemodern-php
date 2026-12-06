@@ -1,17 +1,47 @@
-RewriteEngine On
-RewriteBase /
+# Araye Modern PHP - production directory config (docroot = this folder)
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
 
-RewriteRule ^index\.php$ - [L]
+  # 1) Force HTTPS (also when TLS terminates at a proxy/LiteSpeed).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Serve real files/dirs; otherwise PHP front controller.
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^.*$ index.php [QSA,L]
+  # 2) Old .html URLs -> clean URLs (same behavior as the original site).
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(.*)\.html$ /$1 [R=301,L]
 
+  # 3) Language roots: /fa is a real directory, so map it to fa.html BEFORE mod_dir.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(fa|en|ar)$ /$1.html [L]
+
+  # 3b) Canonical trailing-slash form.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(fa|en|ar)/$ /$1 [R=301,L]
+
+  # 4) Never rewrite the front controller itself.
+  RewriteRule ^index\.php$ - [L]
+
+  # 5) Real files/dirs are served directly; everything else goes to the PHP front controller.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^.*$ index.php [QSA,L]
+</IfModule>
+
+# Defense in depth: never serve sensitive leftovers from the docroot.
 <FilesMatch "(?i)\.(env|log|sql|bak|ini|lock)$">
-    Require all denied
+  Require all denied
 </FilesMatch>
+RedirectMatch 404 /\.git
+RedirectMatch 404 /_backup
 
-# Optional HTTPS redirect. If SSL terminates upstream, keep as-is or remove.
-RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

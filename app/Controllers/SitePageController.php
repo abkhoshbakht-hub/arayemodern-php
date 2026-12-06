@@ -24,7 +24,10 @@ final class SitePageController {
         $canWrite = Auth::can($db, $userId, 'content.write');
 
         $rest = trim(substr($uri, strlen('/admin/site')), '/');
-        $manager = new SitePageManager(dirname(__DIR__, 2) . '/public');
+        $projectRoot = dirname(__DIR__, 2);
+        // cPanel uses public_html as docroot; local dev uses public/.
+        $publicDir = is_dir($projectRoot . '/public_html') ? $projectRoot . '/public_html' : $projectRoot . '/public';
+        $manager = new SitePageManager($publicDir);
 
         if ($rest === '' && $method === 'GET') {
             if (!$canRead) AdminView::forbid();

@@ -1,7 +1,9 @@
 .env
 storage/admin-initial-password.txt
+storage/admin-production-password.txt
 storage/backups/
 storage/ratelimit/
 storage/uploads/
 storage/logs/
+storage/release/
 storage/tmp/
