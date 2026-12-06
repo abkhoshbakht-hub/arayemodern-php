@@ -26,6 +26,15 @@ final class UserController {
         if ($rest === 'create' && $method === 'GET') { self::renderCreate(); return; }
         if ($rest === 'create' && $method === 'POST') { self::doCreate($db, $userId); return; }
 
+        if (preg_match('#^(\d+)/password$#', $rest, $m)) {
+            $id = (int)$m[1];
+            $target = self::findUser($db, $id);
+            if (!$target) AdminView::notFound();
+            if ($id === $userId) AdminView::forbid('For your own password use /admin/password.');
+            if ($method === 'GET') { self::renderPassword($target); return; }
+            if ($method === 'POST') { self::doResetPassword($db, $userId, $target); return; }
+        }
+
         if (preg_match('#^(\d+)/(role|active|revoke)$#', $rest, $m) && $method === 'POST') {
             $id = (int)$m[1]; $action = $m[2];
             AdminView::guardPost();
@@ -107,6 +116,38 @@ final class UserController {
         return $stmt->fetch() ?: null;
     }
 
+    /** @param array<string,mixed> $target */
+    private static function renderPassword(array $target): void {
+        $h = fn(string $s): string => Security::h($s);
+        $id = (int)$target['id'];
+        header('Content-Type: text/html; charset=utf-8');
+        echo AdminView::head('تعیین رمز جدید');
+        echo '<main><header class="bar"><div><h1>تعیین رمز جدید برای ' . $h((string)$target['username']) . '</h1>'
+            . '<p class="muted">رمز فعلی نمایش داده نمی‌شود؛ رمز جدید را تو تعیین می‌کنی. همه نشست‌های این کاربر بسته می‌شوند.</p></div>'
+            . '<a class="btn" href="/admin/users">بازگشت</a></header>'
+            . '<form method="post" action="/admin/users/' . $id . '/password" class="card" autocomplete="off">'
+            . '<input type="hidden" name="_csrf" value="' . $h(Security::csrfToken()) . '">'
+            . '<div class="field-grid">'
+            . '<label>رمز جدید<input type="password" name="new_password" required minlength="12" autocomplete="new-password"></label>'
+            . '<label>تکرار رمز<input type="password" name="confirm_password" required minlength="12" autocomplete="new-password"></label>'
+            . '</div><button class="btn primary" type="submit">ذخیره رمز</button></form></main>' . AdminView::foot();
+        exit;
+    }
+
+    /** @param array<string,mixed> $target */
+    private static function doResetPassword(PDO $db, int $userId, array $target): void {
+        AdminView::guardPost();
+        $id = (int)$target['id'];
+        $new = (string)($_POST['new_password'] ?? '');
+        $confirm = (string)($_POST['confirm_password'] ?? '');
+        if (strlen($new) < 12) AdminView::badRequest('رمز جدید باید حداقل ۱۲ کاراکتر باشد.');
+        if ($new !== $confirm) AdminView::badRequest('تکرار رمز مطابقت ندارد.');
+        $db->prepare('UPDATE users SET password_hash=?, updated_at=NOW() WHERE id=?')->execute([Security::hashPassword($new), $id]);
+        Auth::revokeAll($db, $id);
+        Auth::audit($db, $userId, 'user_password_reset', 'user', (string)$id, null, Security::clientIp());
+        AdminView::redirect('/admin/users?password_reset=1');
+    }
+
     private static function renderList(PDO $db, int $currentUserId): void {
         $h = fn(string $s): string => Security::h($s);
         $users = $db->query('SELECT u.id,u.username,u.name,u.email,u.active,u.last_login_at,u.created_at,
@@ -116,6 +157,7 @@ final class UserController {
         echo AdminView::head('کاربران');
         echo '<main><header class="bar"><div><h1>مدیریت کاربران</h1><p class="muted">' . count($users) . ' کاربر؛ بدون حساب پیش‌فرض.</p></div><a class="btn primary" href="/admin/users/create">+ کاربر جدید</a></header>';
         if (!empty($_GET['saved'])) echo '<p class="alert ok">ذخیره شد.</p>';
+        if (!empty($_GET['password_reset'])) echo '<p class="alert ok">رمز کاربر عوض شد و نشست‌هایش بسته شد.</p>';
         echo '<div class="table-wrap"><table><thead><tr><th>شناسه</th><th>نام کاربری</th><th>نام</th><th>ایمیل</th><th>نقش‌ها</th><th>وضعیت</th><th>آخرین ورود</th><th>عملیات</th></tr></thead><tbody>';
         if (!$users) echo '<tr><td colspan="8" class="muted">کاربری ثبت نشده. اولین کاربر را از «کاربر جدید» یا CLI بسازید.</td></tr>';
         foreach ($users as $u) {
@@ -136,7 +178,8 @@ final class UserController {
                     . '<select name="role" style="width:auto;display:inline-block">' . $roleOptions . '</select><button class="btn" type="submit">نقش</button></form> ';
                 echo '<form method="post" action="/admin/users/' . $id . '/active" class="inline"><input type="hidden" name="_csrf" value="' . $h($csrf) . '">'
                     . '<input type="hidden" name="active" value="' . (!empty($u['active']) ? '0' : '1') . '"><button class="btn ' . (!empty($u['active']) ? 'danger' : '') . '" type="submit">' . (!empty($u['active']) ? 'غیرفعال' : 'فعال') . '</button></form> ';
-                echo '<form method="post" action="/admin/users/' . $id . '/revoke" class="inline"><input type="hidden" name="_csrf" value="' . $h($csrf) . '"><button class="btn" type="submit">خروج همه نشست‌ها</button></form>';
+                echo '<form method="post" action="/admin/users/' . $id . '/revoke" class="inline"><input type="hidden" name="_csrf" value="' . $h($csrf) . '"><button class="btn" type="submit">خروج همه نشست‌ها</button></form> ';
+                echo '<a class="btn" href="/admin/users/' . $id . '/password">تعیین رمز</a>';
             }
             echo '</td></tr>';
         }

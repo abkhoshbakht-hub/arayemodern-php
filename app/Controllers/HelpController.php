@@ -177,6 +177,8 @@ final class HelpController {
     <div class="help-h"><span class="num">۱۱</span><h2>امنیت</h2></div>
     <ul class="help-steps">
       <li>رمز اولیه در فایل <code>storage/admin-initial-password.txt</code> است؛ بعد از اولین ورود پاک کن.</li>
+      <li><b>تغییر رمز خودت:</b> از منوی <b>رمز عبور</b> رمز فعلی و رمز جدید (حداقل ۱۲ کاراکتر) را وارد کن. نشست‌های دیگر بسته می‌شوند.</li>
+      <li><b>فراموشی رمز:</b> اگر مدیر دیگری داری، او از <b>کاربران → تعیین رمز</b> رمز تو را عوض می‌کند. اگر دسترسی سرور/دیتابیس داری: <code>php admin/reset-password.php --username=owner</code> و رمز جدید در <code>storage/password-reset-owner.txt</code> نوشته می‌شود.</li>
       <li>در production حتماً HTTPS فعال باشد.</li>
       <li>فایل <code>.env</code> و رمزها را با هیچ‌کس به اشتراک نگذار و در GitHub نگذار.</li>
       <li>بعد از کار روی کامپیوتر مشترک، خارج شو.</li>

@@ -212,3 +212,15 @@ chmod 644 ~/public_html/.htaccess
 | 403 CSRF | نشست منقضی | صفحه را دوباره باز کن |
 | 404 برای صفحه داخلی | `.htaccess` یا docroot اشتباه | `mod_rewrite` و اینکه محتویات در ریشه `public_html` است |
 | صفحات قدیمی | کش مرورگر | Ctrl+F5 |
+
+---
+
+## ۱۴) رمز عبور مدیر
+
+- تغییر رمز خودت: `/admin/password`
+- بازنشانی رمز کاربر دیگر: `/admin/users/{id}/password` (نیاز به مجوز `users.manage`)
+- اگر به پنل دسترسی نداری و مدیر دیگری هم نیست:
+  - با SSH/Terminal: `php admin/reset-password.php --username=owner`
+    رمز جدید در `storage/password-reset-owner.txt` نوشته می‌شود (چاپ نمی‌شود).
+  - بدون Terminal: از phpMyAdmin مقدار `password_hash` را عوض کن (هش را با PHP محلی بساز) یا از پشتیبانی هاست کمک بگیر.
+- هیچ رمزی در URL، لاگ یا خروجی CLI چاپ نمی‌شود.

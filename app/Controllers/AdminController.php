@@ -37,6 +37,9 @@ final class AdminController {
         // --- POST /admin/login ---
         if ($uri === '/admin/login' && $method === 'POST') { self::doLogin(); return; }
 
+        // --- GET /admin/forgot-password --- (public; honest recovery info, no fake email)
+        if ($uri === '/admin/forgot-password' && $method === 'GET') { \Araye\Controllers\PasswordController::forgot(); return; }
+
         // --- POST /admin/logout --- (always CSRF for admin POST)
         if ($uri === '/admin/logout' && $method === 'POST') {
             self::requireCsrf();
@@ -62,6 +65,11 @@ final class AdminController {
 
         // --- GET /admin ---
         if ($uri === '/admin' && $method === 'GET') { self::dashboard($db, $session); return; }
+
+        // --- own password change ---
+        if ($uri === '/admin/password' || str_starts_with($uri, '/admin/password/')) {
+            \Araye\Controllers\PasswordController::handle($uri, $method, $db, $session); return;
+        }
 
         // --- pages (three-language CRUD + publish/archive; server auth + CSRF + RBAC + audit) ---
         if ($uri === '/admin/pages' || str_starts_with($uri, '/admin/pages/')) {
@@ -285,6 +293,7 @@ final class AdminController {
             . '<label>نام کاربری<input name="username" value="' . $safeUser . '" required autofocus autocomplete="username" inputmode="text"></label>'
             . '<label>رمز عبور<input name="password" type="password" required autocomplete="current-password"></label>'
             . '<button class="btn primary" type="submit">ورود</button></form>'
+            . '<p class="muted small"><a href="/admin/forgot-password">رمز عبور را فراموش کرده‌ام</a></p>'
             . '<p class="muted small">رمز عبور در URL یا لاگ ذخیره نمی‌شود. هیچ حساب پیش‌فرض نیست.</p></section></main>'
             . self::layoutEnd();
     }
